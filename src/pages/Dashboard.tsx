@@ -16,13 +16,13 @@ const Dashboard = () => {
   }, [user, authLoading, navigate]);
 
   useEffect(() => {
-    if (!roleLoading && role) {
-      if (role === 'admin') {
+    if (!roleLoading) {
+      if (!role) {
+        navigate('/setup-role');
+      } else if (role === 'admin') {
         navigate('/admin');
       } else if (role === 'cashier') {
         navigate('/cashier');
-      } else {
-        navigate('/setup-role');
       }
     }
   }, [role, roleLoading, navigate]);
